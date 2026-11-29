@@ -6,8 +6,7 @@ Official website and permission requests: https://cyrilplugin.com
 ENGLISH
 
 1. Author and scope
-CyrilPlugin is the publishing pseudonym of the individual author of Premiere
-Motion Tracker, based in Switzerland; it does not designate a separate company.
+CyrilPlugin is the publishing pseudonym of the individual author of Premiere Pro File Manager, based in Switzerland; it does not designate a separate company.
 In these terms, "Licensor" means that author and "Software" means the original
 Premiere Pro File Manager code, interface, documentation and assets in which the
 Licensor holds rights. Third-party materials are excluded as described below.

@@ -1,6 +1,6 @@
 # Premiere Pro File Manager
 
-A powerful Adobe Premiere Pro extension for managing project files, importing medias, and consolidating your project structure.
+A powerful Adobe Premiere Pro extension for managing project files, importing media, and consolidating your project structure.
 
 ## Features
 
@@ -65,18 +65,12 @@ The extension will detect files that are used in your project but located outsid
 
 ### Synchronize Structure
 
-Open the **Structure** tab to compare each media item's Premiere bin with its parent folder on disk. Review the detected differences before choosing a direction:
+In the full panel, open **Structure** to compare Premiere bins with folders on disk. Select the differences you want to resolve, then choose which structure to keep.
 
-The structure actions appear above the results list and use the extension's selected language.
-Structure synchronization is available in the full panel only; compact mode stays focused on quick import and consolidation.
+- **Premiere → disk** moves files into folders matching their Premiere bins and relinks the media. Existing files are never overwritten.
+- **Disk → Premiere** moves clips into matching Premiere bins without moving files on disk.
 
-- **Premiere → disk** moves selected files into folders matching their bins, creates missing folders, then relinks the media. On the same volume, files move without copying their data. For locked files on Windows, all affected references in the current project are temporarily taken offline together, the files are moved, then they are relinked together. The batch shares up to 1.5 seconds of waiting for locks to clear, with a native Windows retry if needed. A failed file is recovered separately without undoing successful files. This uses built-in Windows PowerShell; no extra software is needed. Between volumes, the extension uses copy, relink, then verification before removing the original. Existing destination files are shown as conflicts and are never overwritten.
-- **Disk → Premiere** moves each selected media item into a bin matching its current disk parent folder, creating missing bins when needed.
-- Structure synchronization ignores media stored outside the project root; use **Consolidate** in the Media tab for those files.
-- File extensions listed as banned in Settings are ignored by both import and structure synchronization.
-- A structure synchronization takes priority over an automatic background scan. If files are actively being imported, wait for that import to finish first.
-
-If copying, relinking, or verification fails, the original file is kept in place.
+Both directions create missing folders or bins as needed. The scan skips banned file extensions and media outside the project root. Use **Consolidate** in the **Media** tab to bring external files into the project first.
 
 ### Auto-Import
 
@@ -157,15 +151,18 @@ See [LICENSE.txt](LICENSE.txt) for the full terms in English and French.
 
 ## Changelog
 
-### v1.5.21 - 2026-11-05 (pré-release/Beta)
-- Structure sync now moves locked Windows media in batches without copying their data, then reconnects them automatically.
-- If a file cannot be moved, its media links are restored without undoing successful moves.
-- Added source-folder rules for importing media into chosen Premiere bins, including sub-bins.
-- Improved translated settings and analysis messages.
-- Consolidate now relinks an existing destination copy when it matches the original file size, instead of leaving it skipped.
-- Added the Structure tab to compare Premiere bins with folders on disk and synchronize selected differences in either direction.
-- Structure synchronization moves files instantly when both locations are on the same volume, while keeping a safe copy fallback for different volumes.
-- Added translated Structure controls and improved protection against auto-import duplicates during synchronization.
+### v1.6.0 - 2026-12-16
+
+#### New features
+
+- Compare Premiere bins with folders on disk in the new **Structure** tab. Select differences and move files to match your bins, or reorganize bins to match your folders.
+- Automatically import media into a chosen Premiere bin or sub-bin based on its source folder.
+
+#### Fixes
+
+- **Consolidate** now relinks media to an existing destination file of the same size instead of skipping it.
+- Analysis progress and source-folder label settings now follow the selected language.
+- Fixed the `/bin/bash^M` error that prevented the macOS installer from starting in Terminal.
 
 ### v1.5.0 - 2026-08-23
 - Added automatic Premiere labels based on each media file's source folder.

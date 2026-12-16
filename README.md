@@ -104,7 +104,7 @@ The **Import** and **Consolidate** commands use the same one-click behavior as c
 - **Premiere Labels by Source Folder**: Assign a Premiere label to media coming from a folder name; when nested folders match, the closest folder to the file takes priority
 - **Auto-Import**: Enable automatic scanning
 - **Auto-Import Interval**: How often to scan (in seconds)
-- **Version Badge**: In full mode, click the version badge next to the title to open the File Manager product page
+- **Header**: Click **By cyrilplugin.com** to open the product page or the version number to read the latest release notes. The notes appear automatically once per version in the full panel.
 
 ## Compatibility
 
@@ -155,6 +155,7 @@ See [LICENSE.txt](LICENSE.txt) for the full terms in English and French.
 
 #### New features
 
+- Open the product page and release notes from the new File Manager header. Notes appear once per version in the full panel.
 - Compare Premiere bins with folders on disk in the new **Structure** tab. Select differences and move files to match your bins, or reorganize bins to match your folders.
 - Automatically import media into a chosen Premiere bin or sub-bin based on its source folder.
 

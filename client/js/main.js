@@ -181,6 +181,7 @@ function fm_mergeTranslations(base, overrides) {
 
 // Embedded translations (no async loading to avoid initialization issues)
 const baseTranslations = {
+    release: { title: "Release notes", close: "Close" },
     settings: {
         title: "Settings",
         language: "Language",
@@ -295,6 +296,7 @@ const baseTranslations = {
 const translations = {
     en: baseTranslations,
     de: fm_mergeTranslations(baseTranslations, {
+        release: { title: "Versionshinweise", close: "Schließen" },
         settings: {
             title: "Einstellungen",
             language: "Sprache",
@@ -405,6 +407,7 @@ const translations = {
         }
     }),
     es: fm_mergeTranslations(baseTranslations, {
+        release: { title: "Notas de la versión", close: "Cerrar" },
         settings: {
             title: "Configuración",
             language: "Idioma",
@@ -515,6 +518,7 @@ const translations = {
         }
     }),
     fr: fm_mergeTranslations(baseTranslations, {
+        release: { title: "Notes de version", close: "Fermer" },
         settings: {
             title: "Paramètres",
             language: "Langue",
@@ -625,6 +629,7 @@ const translations = {
         }
     }),
     it: fm_mergeTranslations(baseTranslations, {
+        release: { title: "Note di rilascio", close: "Chiudi" },
         settings: {
             title: "Impostazioni",
             language: "Lingua",
@@ -735,6 +740,7 @@ const translations = {
         }
     }),
     'pt-BR': fm_mergeTranslations(baseTranslations, {
+        release: { title: "Notas da versão", close: "Fechar" },
         settings: {
             title: "Configurações",
             language: "Idioma",
@@ -845,6 +851,7 @@ const translations = {
         }
     }),
     ru: fm_mergeTranslations(baseTranslations, {
+        release: { title: "Что нового", close: "Закрыть" },
         settings: {
             title: "Настройки",
             language: "Язык",
@@ -955,6 +962,7 @@ const translations = {
         }
     }),
     ja: fm_mergeTranslations(baseTranslations, {
+        release: { title: "リリースノート", close: "閉じる" },
         settings: {
             title: "設定",
             language: "言語",
@@ -1065,6 +1073,7 @@ const translations = {
         }
     }),
     'zh-CN': fm_mergeTranslations(baseTranslations, {
+        release: { title: "更新说明", close: "关闭" },
         settings: {
             title: "设置",
             language: "语言",
@@ -1208,6 +1217,7 @@ function t(key) {
 
 // Update UI with current language
 function updateUILanguage() {
+    document.getElementById('versionInfo').title = t('release.title');
     // Update text content and button values
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -4314,19 +4324,68 @@ function openExternalUrl(url) {
     }
 }
 
-function initVersionLink() {
-    // Keep the product-page link on the full header badge only; compact mode has no version badge.
-    const versionBadge = document.getElementById('versionInfo');
-    if (!versionBadge) return;
+// Keep the public notes available when Premiere is offline.
+let publicRelease = {
+    tag_name: 'v1.6.0',
+    body: `New features
 
-    const openProductPage = () => openExternalUrl(PRODUCT_PAGE_URL);
-    versionBadge.addEventListener('click', openProductPage);
-    versionBadge.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            openProductPage();
+• Open the product page and release notes from the new File Manager header.
+• Synchronize Premiere bins and folders on disk in either direction.
+• Import media into a bin or sub-bin based on its source folder.
+
+Fixes
+
+• Consolidate relinks existing destination files of the same size.
+• Analysis progress and label settings follow the selected language.
+• Fixed the /bin/bash^M error in the macOS installer.`
+};
+
+function renderReleaseNotes() {
+    document.getElementById('releaseVersion').textContent = publicRelease.tag_name;
+    // Strip GitHub formatting and display remote text without interpreting HTML.
+    document.getElementById('releaseBody').textContent = publicRelease.body
+        .replace(/^## Premiere File Manager v[^\n]*\n/, '')
+        .replace(/^#+ +/gm, '').replace(/^(?:- |\* )/gm, '• ').replace(/\*\*|`/g, '').trim();
+}
+
+function initVersionLink() {
+    const badge = document.getElementById('versionInfo');
+    const dialog = document.getElementById('releaseDialog');
+    const version = getAppVersion();
+    const key = 'fileManagerDismissedVersion';
+    let pending = localStorage.getItem(key) !== version;
+    badge.textContent = 'v' + version;
+    document.getElementById('productLink').addEventListener('click', () => openExternalUrl(PRODUCT_PAGE_URL));
+
+    function showNotes() {
+        if (dialog.open || !badge.offsetWidth) return;
+        renderReleaseNotes();
+        dialog.showModal();
+    }
+
+    function dismissNotes() {
+        pending = false;
+        dialog.close();
+        localStorage.setItem(key, version);
+    }
+
+    // Follow the header's actual visibility. Shrinking the panel must not dismiss unread notes.
+    function syncPanel() {
+        if (!badge.offsetWidth) {
+            if (dialog.open) dialog.close();
+        } else if (pending) {
+            showNotes();
         }
+    }
+
+    badge.addEventListener('click', showNotes);
+    document.getElementById('releaseClose').addEventListener('click', dismissNotes);
+    dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        dismissNotes();
     });
+    window.addEventListener('resize', syncPanel);
+    syncPanel();
 }
 
 /**
@@ -4374,13 +4433,6 @@ async function checkForUpdates() {
     const localVersion = getAppVersion();
     console.log('[Update] Local version:', localVersion);
 
-    // Update settings badge
-    const versionBadge = document.getElementById('versionInfo');
-    if (versionBadge) {
-        versionBadge.textContent = 'v' + localVersion;
-        versionBadge.setAttribute('aria-label', `Open File Manager page for version ${localVersion}`);
-    }
-
     try {
         if (window.require) {
             const https = require('https');
@@ -4423,6 +4475,11 @@ async function checkForUpdates() {
 function handleUpdateResponse(data, localVersion) {
     try {
         const release = JSON.parse(data);
+        if (!release.tag_name || release.draft || release.prerelease) return;
+        if (release.body) {
+            publicRelease = release;
+            if (document.getElementById('releaseDialog').open) renderReleaseNotes();
+        }
         const latestVersion = release.tag_name.replace(/^v/, '');
 
         console.log('[Update] Latest version:', latestVersion);

@@ -23,8 +23,7 @@
                         stroke-linejoin="round" />
                 </svg>
                 <h1>File Manager</h1>
-                <span id="versionInfo" class="version-badge header-version-badge" role="button" tabindex="0"
-                    title="Open File Manager page" aria-label="Open File Manager page"></span>
+                <button id="productLink" type="button">By cyrilplugin.com</button>
             </div>
             <div class="header-actions">
                 <!-- Auto-Import Toggle in Header -->
@@ -38,6 +37,7 @@
                     </svg>
                     <span>Auto: OFF</span>
                 </button>
+                <button id="versionInfo" type="button" class="version-badge" aria-haspopup="dialog"></button>
                 <!-- Quick Language Selector -->
                 <select class="header-lang-select" id="headerLanguageSelect" title="Language">
                     <option value="de">DE</option>
@@ -371,6 +371,12 @@
             <div id="debugLogs" class="debug-logs"></div>
         </div>
     </div>
+
+    <dialog id="releaseDialog" aria-labelledby="releaseTitle">
+        <h2 id="releaseTitle"><span data-i18n="release.title"></span> · <span id="releaseVersion"></span></h2>
+        <div id="releaseBody"></div>
+        <button id="releaseClose" type="button" data-i18n="release.close" autofocus>Close</button>
+    </dialog>
 
     <script src="js/CSInterface.js"></script>
     <script src="js/fileOperations.js"></script>

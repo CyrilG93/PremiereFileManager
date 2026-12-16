@@ -1723,16 +1723,41 @@ main {
     font-size: 11px;
     padding: 2px 6px;
     border-radius: 4px;
-    margin-left: 8px;
     font-weight: normal;
     transition: all 0.2s ease;
     vertical-align: middle;
 }
 
-.header-version-badge {
-    flex-shrink: 0;
-    margin-left: 0;
+/* Keep the product link distinct from the version and language controls. */
+header { gap: 8px; }
+.header-content { gap: 7px; flex-wrap: wrap; }
+.header-actions { flex-shrink: 0; }
+.header-actions .version-badge, .header-lang-select, .header-toggle-btn {
+    height: 30px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
 }
+.header-lang-select { font-size: 14px; }
+#productLink { padding: 0; background: transparent; color: var(--text-secondary); font-size: 11px; }
+#productLink:hover, #productLink:focus { color: var(--text-primary); text-decoration: underline; }
+
+#releaseDialog {
+    margin: auto;
+    width: 460px;
+    max-width: 92vw;
+    max-height: 90vh;
+    padding: 20px;
+    overflow: auto;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+#releaseDialog::backdrop { background: rgba(0, 0, 0, .65); }
+#releaseTitle { font-size: 17px; }
+#releaseBody { margin: 14px 0 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#releaseClose { width: 100%; background: var(--accent-primary); color: var(--bg-primary); }
 
 .version-badge:hover,
 .version-badge:focus {

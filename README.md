@@ -21,7 +21,7 @@ A powerful Adobe Premiere Pro extension for managing project files, importing me
 
 ### macOS
 
-1. Download the latest release Gumroad.
+1. Download the latest release from Gumroad.
 2. Extract the ZIP file
 3. Open Terminal
 4. **Easiest method (recommended):** drag and drop `install_macos.sh` into the Terminal window, then press Enter
@@ -33,6 +33,13 @@ A powerful Adobe Premiere Pro extension for managing project files, importing me
    ```
 6. Restart Adobe Premiere Pro
 7. Open the extension: **Window → Extensions → File Manager**
+
+If Terminal reports `bad interpreter: /bin/bash^M`, open Terminal in the extracted folder and run these two commands to repair the line endings and start the installer.
+
+```bash
+sed -i '' $'s/\r$//' install_macos.sh
+./install_macos.sh
+```
 
 ### Windows
 

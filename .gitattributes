@@ -1,0 +1,2 @@
+# Keep shell scripts executable on macOS even when archived on Windows.
+*.sh text eol=lf
